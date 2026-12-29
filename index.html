@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>الأصلي | أصل المشوي — حاتي وكبابجي بركة السبع</title>
+  <meta name="description" content="مطعم الأصلي - أصل المشوي ببركة السبع. أشهى المشويات المصرية على الفحم، كباب، كفتة، طرب، صواني العائلة، وطواجن بلدي على أصولها. اطلب الآن مباشرة عبر واتساب." />
+  <meta name="keywords" content="الأصلي, أصل المشوي, كبابجي بركة السبع, مشويات المنوفية, كفتة, طرب, صواني الأصلي, حاتي الأصلي" />
+  <meta name="theme-color" content="#B9092B" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:title" content="الأصلي | أصل المشوي — حاتي وكبابجي" />
+  <meta property="og:description" content="أشهى المشويات المصرية وطواجن الفرن وصواني العائلة من الأصلي. اطلب الآن واستلم طازجاً وساخناً." />
+  <meta property="og:image" content="assets/logo.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="apple-touch-icon" href="assets/logo.jpg" />
+
+  <!-- Google Fonts: Cairo (Headline & Label) & Tajawal (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 1. شريط الإعلانات العلوي المعتمد -->
+  <aside class="top-announcement" aria-label="شريط الإعلانات السريع">
+    <div class="container">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span class="badge" style="background-color: var(--primary); color: #fff;">مباشر</span>
+        <span>مرحباً بكم في <strong>الأصلي (أصل المشوي)</strong> — فروعنا ببركة السبع (غرب وشرق)</span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <a href="tel:01061465200" title="اتصال مباشر بالفرع الأول" style="direction: ltr; font-weight: 700;">
+          📞 01061465200
+        </a>
+        <span style="color: #52525B;">|</span>
+        <a href="#branches">
+          📍 فروع بركة السبع
+        </a>
+        <span style="color: #52525B;">|</span>
+        <a href="https://wa.me/201061465200" target="_blank" rel="noopener noreferrer" style="color: #10B981; font-weight: 700;">
+          💬 طلب واتساب
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 2. الهيدر الرئيسي للموقع -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-content">
+        
+        <!-- اللوجو واسم البراند -->
+        <a href="#" class="brand-wrapper">
+          <div class="brand-logo">
+            <img src="assets/logo.jpg" alt="لوجو مطعم الأصلي - أصل المشوي" />
+          </div>
+          <div class="brand-info">
+            <h1>
+              الأصلي
+              <span class="badge" style="background-color: var(--secondary); color:#fff; font-size:0.65rem;">حاتي وكبابجي</span>
+            </h1>
+            <span class="tagline">أصل المشوي</span>
+          </div>
+        </a>
+
+        <!-- روابط القائمة الرئيسية -->
+        <nav aria-label="روابط الموقع الرئيسية">
+          <ul class="nav-links">
+            <li><a href="#" class="active">الرئيسية</a></li>
+            <li><a href="#platters" style="color: var(--tertiary);">👑 صواني الأصلي</a></li>
+            <li><a href="#menu-section">المنيو الكامل</a></li>
+            <li><a href="#branches">فروعنا</a></li>
+            <li><a href="#about">عن الأصلي</a></li>
+            <li>
+              <button class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" onclick="window.alAslyApp.openLightbox(1)">
+                📄 المنيو الورقي
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- أزرار الإجراءات (السلة وقائمة الموبايل) -->
+        <div class="header-actions">
+          <a href="https://wa.me/201061465200" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none; @media(min-width: 600px){display:inline-flex;}">
+            <span>💬 واتساب</span>
+          </a>
+
+          <button class="cart-toggle-btn" onclick="window.alAslyApp.openCart()" aria-label="عرض سلة الطلبات">
+            <span class="cart-badge" style="display: none;">0</span>
+            <span>🛒</span>
+            <span id="header-cart-price">السلة</span>
+          </button>
+
+          <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="فتح القائمة">
+            ☰
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- قائمة الموبايل المنسدلة -->
+    <div id="mobile-nav-panel" class="mobile-nav-panel">
+      <a href="#">الرئيسية</a>
+      <a href="#platters" style="color: var(--tertiary);">👑 صواني الأصلي (العائلية)</a>
+      <a href="#menu-section">المنيو الكامل (مشويات وطواجن وسندوتشات)</a>
+      <a href="#branches">📍 فروع بركة السبع (غرب وشرق)</a>
+      <a href="#about">عن حاتي وكبابجي الأصلي</a>
+      <a href="javascript:void(0)" onclick="window.alAslyApp.openLightbox(1)" style="color: var(--tertiary);">📄 عرض صور المنيو الورقي المعتمد</a>
+    </div>
+  </header>
+
+  <!-- 3. قسم الهيرو (Hero Section) -->
+  <section class="hero-section">
+    <div class="hero-bg">
+      <img src="assets/hero.jpg" alt="مشويات مطعم الأصلي على الفحم" />
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background-color: var(--secondary);"></span>
+          <span style="color: var(--tertiary); font-weight: 800;">حاتي وكبابجي بركة السبع</span>
+          <span>•</span>
+          <span>أصل المشوي المصري الأصيل</span>
+        </div>
+
+        <h2 class="hero-title">
+          طعم المشوي البلدي <br />
+          <span class="highlight">على أصوله الحقيقية</span>
+        </h2>
+
+        <p class="hero-description">
+          نقدم لكم في مطعم <strong>الأصلي</strong> أرقى أصناف المشويات على الفحم الطبيعي، صواني العائلة والملوك الفاخرة، طواجن الفرن البلدي، وسندوتشات الحاتي المخصوصة بلحوم بلدية طازجة يومياً.
+        </p>
+
+        <div class="hero-features">
+          <div class="hero-feature-item">
+            <span>✔</span>
+            <span>لحوم بلدية طازجة 100%</span>
+          </div>
+          <div class="hero-feature-item">
+            <span>🔥</span>
+            <span>شوي فحم هادئ بتتبيلة سرية</span>
+          </div>
+          <div class="hero-feature-item">
+            <span>👑</span>
+            <span>صواني عزومات تكفي حتى 7 أفراد</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#platters" class="btn btn-primary" style="padding: 0.85rem 1.5rem; font-size: 1rem;">
+            <span>👑 صواني الأصلي الملكية</span>
+          </a>
+          <a href="#menu-section" class="btn btn-inverted" style="padding: 0.85rem 1.35rem; font-size: 0.95rem; border: 1px solid #444;">
+            <span>🥩 استكشف المنيو الكامل</span>
+          </a>
+          <a href="#branches" class="btn btn-secondary" style="padding: 0.85rem 1.25rem;">
+            <span>📍 فروعنا ببركة السبع</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. قسم صواني الأصلي (Family Platters Section) -->
+  <section id="platters" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">صواني العزومات والمناسبات الملكية</span>
+        <h2 class="section-title">صواني الأصلي — <span style="color: var(--tertiary);">أصل المشوي</span></h2>
+        <p class="section-desc">
+          تشكيلات ملوكية حصرية تجمع أشهى أصناف الريش، الكباب، الكفتة، السجق، الحمام، والممبار مع المحاشي المشكلة وطواجن الفرن والأرز البسمتي الفاخر.
+        </p>
+
+        <!-- تابات تصفية الصواني -->
+        <div class="filter-tabs">
+          <button class="filter-tab-btn active" data-filter="all" onclick="window.alAslyApp.setPlatterFilter('all')">
+            جميع الصواني (12)
+          </button>
+          <button class="filter-tab-btn" data-filter="named" onclick="window.alAslyApp.setPlatterFilter('named')">
+            صواني الملوك والعائلة (6)
+          </button>
+          <button class="filter-tab-btn" data-filter="numbered" onclick="window.alAslyApp.setPlatterFilter('numbered')">
+            صواني الأرقام (1 إلى 6)
+          </button>
+        </div>
+      </div>
+
+      <!-- شبكة بطاقات الصواني -->
+      <div id="platters-grid-container" class="platters-grid">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. شريط تصفح الأقسام (Sticky Category Navigation) -->
+  <nav class="category-nav-wrapper" aria-label="أقسام المنيو">
+    <div class="container">
+      <div id="category-nav-scroll" class="category-nav-scroll">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- 6. قسم المنيو الكامل والبحث (Searchable Menu Section) -->
+  <section id="menu-section" class="section" style="background-color: var(--bg-page);">
+    <div class="container">
+      
+      <!-- شريط البحث والتحكم -->
+      <div class="menu-search-wrapper">
+        <div>
+          <span class="badge badge-primary">منيو الأصلي المعتمد</span>
+          <h2 style="font-size: 1.85rem; margin-top: 0.35rem;">قائمة الطعام والمشويات</h2>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">
+            جميع الأصناف بالأسعار الرسمية المعتمدة بالمنيو الورقي لمطعم الأصلي
+          </p>
+        </div>
+
+        <div class="search-input-box">
+          <input
+            type="text"
+            id="menu-search-input"
+            placeholder="ابحث عن صنف: كباب، كفتة، ريش، طاجن..."
+            aria-label="بحث في قائمة الطعام"
+          />
+          <span class="search-icon-svg">🔍</span>
+          <button id="clear-search-btn" class="clear-search-btn" style="display: none;" title="مسح كلمة البحث">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- شبكة أصناف المنيو -->
+      <div id="menu-grid-container" class="menu-grid">
+        <!-- Rendered by JavaScript -->
+      </div>
+
+      <!-- حالة عدم وجود نتائج للبحث -->
+      <div id="menu-empty-state" class="empty-state" style="display: none;">
+        <div class="empty-state-icon">🍽️</div>
+        <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">لم نعثر على أصناف مطابقة</h3>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+          جرب البحث بكلمة أخرى أو اختر قسماً مختلفاً من شريط الأقسام أعلاه.
+        </p>
+        <button class="btn btn-primary" onclick="window.alAslyApp.setCategory('all')">
+          عرض جميع الأصناف
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. قسم الفروع والعناوين (Branch Information) -->
+  <section id="branches" class="section" style="background-color: #FFFFFF; border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">عناوين وأرقام الفروع المعتمدة</span>
+        <h2 class="section-title">فروع مطعم الأصلي في بركة السبع</h2>
+        <p class="section-desc">
+          نسعد باستقبالكم وتوصيل طلباتكم ساخنة وطازجة إلى باب منزلكم في أي مكان ببركة السبع والمناطق المجاورة.
+        </p>
+      </div>
+
+      <div class="branches-grid">
+        
+        <!-- الفرع الأول: غرب -->
+        <div class="branch-card">
+          <div>
+            <div class="branch-header">
+              <span class="branch-badge">الفرع الأول</span>
+              <h3 class="branch-title">فرع جمال عبد الناصر (طريق شبين الكوم)</h3>
+            </div>
+
+            <div class="branch-address">
+              <span>📍</span>
+              <span>بركة السبع غرب – شارع جمال عبد الناصر – طريق شبين الكوم</span>
+            </div>
+
+            <div class="branch-phones">
+              <span class="branch-phones-title">أرقام التليفون للطلب والحجز المباشر:</span>
+              <div class="phone-chips">
+                <a href="tel:01061465200" class="phone-chip">📞 01061465200</a>
+                <a href="tel:01279547317" class="phone-chip">📞 01279547317</a>
+                <a href="tel:0482993095" class="phone-chip">📞 0482993095</a>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding-top: 1rem; border-top: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 0.75rem; color: #10B981; font-weight: 700;">صالة مجهزة • سفري • توصيل</span>
+            <a href="https://wa.me/201061465200" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.4rem 0.85rem; font-size: 0.8rem;">
+              طلب واتساب
+            </a>
+          </div>
+        </div>
+
+        <!-- الفرع الثاني: شرق -->
+        <div class="branch-card branch-east">
+          <div>
+            <div class="branch-header">
+              <span class="branch-badge">الفرع الثاني</span>
+              <h3 class="branch-title">فرع موقف مصر (بركة السبع شرق)</h3>
+            </div>
+
+            <div class="branch-address">
+              <span>📍</span>
+              <span>بركة السبع شرق – موقف مصر</span>
+            </div>
+
+            <div class="branch-phones">
+              <span class="branch-phones-title">أرقام التليفون للطلب والحجز المباشر:</span>
+              <div class="phone-chips">
+                <a href="tel:01206170001" class="phone-chip">📞 01206170001</a>
+                <a href="tel:0482991771" class="phone-chip">📞 0482991771</a>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding-top: 1rem; border-top: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 0.75rem; color: #926E05; font-weight: 700;">سفري • دليفري وتوصيل سريع</span>
+            <a href="https://wa.me/201206170001" target="_blank" rel="noopener noreferrer" class="btn btn-tertiary" style="padding: 0.4rem 0.85rem; font-size: 0.8rem;">
+              طلب واتساب
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. قسم عن المطعم (Brand Story) -->
+  <section id="about" class="section" style="background-color: var(--bg-page); border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <span class="badge badge-primary">عن حاتي وكبابجي الأصلي</span>
+          <h2 style="font-size: 2.25rem; margin: 0.5rem 0 1rem; line-height: 1.3;">
+            سر الصنعة وأصل المشوي <br />
+            <span style="color: var(--primary);">ببركة السبع</span>
+          </h2>
+          <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem;">
+            انطلق مطعم <strong>الأصلي</strong> ليضع معياراً جديداً في عالم المشويات البلدية؛ حيث نحرص على انتقاء أجود قطعيات اللحم البلدي الطازج، وتتبيلها بخلطات الحاتي الأصيلة دون إضافات مضللة، وشويها على الفحم الطبيعي الهادئ لنحافظ على عصارة اللحم ونكهته الفاخرة.
+          </p>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="background:#fff; padding:1rem; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+              <h4 style="font-size: 0.95rem; margin-bottom: 0.25rem;">🔥 شوي فحم طبيعي</h4>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">تسوية على الهادي تبرز نكهة الكباب والكفتة والريش.</p>
+            </div>
+            <div style="background:#fff; padding:1rem; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+              <h4 style="font-size: 0.95rem; margin-bottom: 0.25rem;">👑 كرم الضيافة</h4>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">صواني عزومات غنية وكميات وافية تليق بأهلك وضيوفك.</p>
+            </div>
+          </div>
+
+          <a href="https://www.facebook.com/share/1BsfdVRMMt/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <span>تابع صفحتنا الرسمية على فيسبوك ↗</span>
+          </a>
+        </div>
+
+        <div class="about-image-wrapper">
+          <img src="assets/hero.jpg" alt="شواية مطعم الأصلي" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. الفوتر (Footer) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+            <div class="brand-logo" style="width: 2.75rem; height: 2.75rem;">
+              <img src="assets/logo.jpg" alt="لوجو الأصلي" />
+            </div>
+            <div>
+              <h3 style="color:#fff; font-size:1.2rem; margin:0;">الأصلي</h3>
+              <span style="color:var(--tertiary); font-size:0.75rem; font-weight:700;">أصل المشوي</span>
+            </div>
+          </div>
+          <p style="font-size: 0.8rem; line-height: 1.6; color: #A1A1AA; margin-bottom: 1rem;">
+            أشهى المشويات المصرية على الفحم، طواجن الفرن البلدي، صواني العائلة، وسندوتشات الحاتي ببركة السبع.
+          </p>
+          <a href="https://www.facebook.com/share/1BsfdVRMMt/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.4rem 0.75rem;">
+            صفحة فيسبوك الرسمية
+          </a>
+        </div>
+
+        <div class="footer-col">
+          <h4>الفرع الأول: غرب</h4>
+          <p style="font-size: 0.8rem; margin-bottom: 0.5rem;">شارع جمال عبد الناصر – طريق شبين الكوم</p>
+          <div style="direction: ltr; font-weight: 700; font-size: 0.85rem; color: #E4E4E7; space-y: 4px;">
+            <div><a href="tel:01061465200">01061465200</a></div>
+            <div><a href="tel:01279547317">01279547317</a></div>
+            <div><a href="tel:0482993095">0482993095</a></div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>الفرع الثاني: شرق</h4>
+          <p style="font-size: 0.8rem; margin-bottom: 0.5rem;">بركة السبع شرق – موقف مصر</p>
+          <div style="direction: ltr; font-weight: 700; font-size: 0.85rem; color: #E4E4E7;">
+            <div><a href="tel:01206170001">01206170001</a></div>
+            <div><a href="tel:0482991771">0482991771</a></div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>روابط سريعة ومعلومات</h4>
+          <ul class="footer-links">
+            <li><a href="#platters">👑 صواني الأصلي (العزومات)</a></li>
+            <li><a href="#menu-section">🥩 قائمة الطعام والمشويات</a></li>
+            <li><a href="javascript:void(0)" onclick="window.alAslyApp.openLightbox(1)">📄 عرض صور المنيو الورقي</a></li>
+            <li><a href="https://wa.me/201061465200" style="color: #10B981;">💬 محادثة واتساب مباشرة</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>جميع الحقوق محفوظة © <span id="year">2026</span> — <strong>مطعم الأصلي (أصل المشوي)</strong></div>
+        <div>تصميم وتنفيذ عالي الأداء بـ HTML و CSS و JS فقط</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 10. شريط الأكشن السفلي للموبايل (Sticky Mobile Bottom Bar) -->
+  <aside class="mobile-bottom-bar" aria-label="أدوات الموبايل السريعة">
+    <div class="mobile-bottom-content">
+      <a href="tel:01061465200" class="btn btn-secondary" style="flex:1; padding:0.6rem; font-size:0.8rem;">
+        📞 اتصال
+      </a>
+      <a href="https://wa.me/201061465200" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1; padding:0.6rem; font-size:0.8rem;">
+        💬 واتساب
+      </a>
+      <button class="btn btn-tertiary" style="flex:1.4; padding:0.6rem; font-size:0.8rem; position:relative;" onclick="window.alAslyApp.openCart()">
+        <span class="cart-badge" style="display:none; top:-4px; right:-4px;">0</span>
+        <span>🛒</span>
+        <span id="mobile-cart-price">السلة</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 11. مودال تفاصيل الصنف والأوزان (Product Details Modal) -->
+  <div id="product-modal-backdrop" class="modal-backdrop" onclick="window.alAslyApp.closeProductModal()">
+    <div class="modal-window" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-primary" style="background:#000; color:#fff; font-size:0.7rem;">مطعم الأصلي</span>
+          <h3 id="modal-product-title">اسم الصنف</h3>
+        </div>
+        <button class="modal-close-btn" onclick="window.alAslyApp.closeProductModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modal-product-serving" class="badge badge-primary" style="display:none; margin-bottom:0.75rem; font-size:0.85rem; padding:0.4rem 0.8rem;"></div>
+        <p id="modal-product-desc" style="font-size:0.85rem; color:var(--text-secondary); line-height:1.6; margin-bottom:1rem;"></p>
+        <div id="modal-product-contents" style="display:none; background:var(--tertiary-light); border:1px solid #E2B61B; padding:0.75rem; border-radius:var(--radius-md); margin-bottom:1rem;"></div>
+
+        <!-- اختيار الوزن/الحجم إن وجد -->
+        <div id="modal-options-wrapper" style="display:none; margin-bottom:1.25rem;">
+          <label style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.5rem;">اختر الوزن أو الحجم المطلوب:</label>
+          <div id="modal-options-container" style="display:flex; gap:0.5rem;"></div>
+        </div>
+
+        <!-- ملاحظات خاصة -->
+        <div style="margin-bottom:1.25rem;">
+          <label for="modal-customer-note" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.35rem;">ملاحظات خاصة للصنف (اختياري):</label>
+          <input type="text" id="modal-customer-note" placeholder="مثال: بدون بصل، مستوي زيادة، طحينة زيادة..." style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); font-size:0.85rem; outline:none;" />
+        </div>
+
+        <!-- عداد الكمية -->
+        <div style="display:flex; align-items:center; justify-content:space-between; background:#F4F4F6; padding:0.75rem 1rem; border-radius:var(--radius-md);">
+          <span style="font-weight:700; font-size:0.9rem;">الكمية المطلوبة:</span>
+          <div class="qty-control" style="background:#fff;">
+            <button id="modal-qty-minus" class="qty-btn">-</button>
+            <span id="modal-qty-val" class="qty-val">1</span>
+            <button id="modal-qty-plus" class="qty-btn">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div>
+          <span style="font-size:0.7rem; color:var(--text-muted); display:block;">إجمالي الصنف:</span>
+          <span id="modal-total-price" style="font-family:var(--font-headline); font-size:1.45rem; font-weight:900; color:var(--primary);">0 ج.م</span>
+        </div>
+        <button id="modal-add-to-cart-btn" class="btn btn-primary" style="padding:0.75rem 1.5rem;">
+          + أضف إلى السلة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. درج سلة الطلبات (Cart Drawer) -->
+  <div id="cart-drawer-overlay" class="cart-drawer-overlay" onclick="window.alAslyApp.closeCart()">
+    <div class="cart-drawer" onclick="event.stopPropagation()">
+      <div class="cart-drawer-header">
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <span style="font-size:1.25rem;">🛒</span>
+          <h3 style="color:#fff; font-size:1.15rem; margin:0;">سلة طلباتك</h3>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <button class="btn btn-secondary" style="padding:0.25rem 0.5rem; font-size:0.75rem;" onclick="window.alAslyApp.clearCart()">
+            تفريغ
+          </button>
+          <button class="modal-close-btn" onclick="window.alAslyApp.closeCart()">✕</button>
+        </div>
+      </div>
+
+      <div id="cart-items-list" class="cart-items-container">
+        <!-- Rendered by JavaScript -->
+      </div>
+
+      <div id="cart-empty-state" class="empty-state" style="margin:auto 1rem; border:none; display:none;">
+        <div class="empty-state-icon">🛒</div>
+        <h4>سلتك فارغة حالياً</h4>
+        <p style="font-size:0.8rem; color:var(--text-muted);">اختر أشهى المشويات والصواني وأضفها إلى سلتك.</p>
+      </div>
+
+      <div class="cart-drawer-footer">
+        <div class="cart-summary-row">
+          <span>الإجمالي الفرعي:</span>
+          <strong id="cart-footer-subtotal" style="font-family:var(--font-headline); font-size:1.1rem; color:var(--primary);">0 ج.م</strong>
+        </div>
+        <div style="font-size:0.75rem; color:#926E05; background:var(--tertiary-light); padding:0.4rem 0.6rem; border-radius:var(--radius-sm); margin-bottom:0.75rem;">
+          🛵 رسوم التوصيل: يتم تأكيدها من إدارة المطعم حسب عنوانك.
+        </div>
+        <button id="cart-checkout-btn" class="btn btn-primary" style="width:100%; padding:0.85rem;" onclick="window.alAslyApp.openCheckout()">
+          متابعة إتمام الطلب ↗
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13. مودال إتمام الطلب عبر واتساب (Checkout Modal) -->
+  <div id="checkout-modal-backdrop" class="modal-backdrop" onclick="window.alAslyApp.closeCheckout()">
+    <div class="modal-window" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-primary" style="background:#10B981; color:#fff; font-size:0.7rem;">واتساب مباشر</span>
+          <h3 style="font-size:1.15rem; margin:0;">إتمام الطلب — مطعم الأصلي</h3>
+        </div>
+        <button class="modal-close-btn" onclick="window.alAslyApp.closeCheckout()">✕</button>
+      </div>
+
+      <form id="checkout-form" class="modal-body" style="padding:1.25rem;">
+        
+        <!-- نوع الطلب -->
+        <div style="margin-bottom:1rem;">
+          <label style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.35rem;">نوع الطلب:</label>
+          <div style="display:flex; gap:0.5rem;">
+            <label class="btn btn-secondary" style="flex:1; cursor:pointer;">
+              <input type="radio" name="orderType" value="delivery" checked style="margin-left:6px;" />
+              توصيل للمنازل (دليفري)
+            </label>
+            <label class="btn btn-secondary" style="flex:1; cursor:pointer;">
+              <input type="radio" name="orderType" value="pickup" style="margin-left:6px;" />
+              استلام من الفرع (سفري)
+            </label>
+          </div>
+        </div>
+
+        <!-- اختيار الفرع -->
+        <div style="margin-bottom:1rem;">
+          <label for="checkout-branch" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.35rem;">اختر فرع التنفيذ:</label>
+          <select id="checkout-branch" style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); font-size:0.85rem; outline:none; background:#fff;">
+            <option value="branch-west">الفرع الأول: بركة السبع غرب (شارع جمال عبد الناصر)</option>
+            <option value="branch-east">الفرع الثاني: بركة السبع شرق (موقف مصر)</option>
+          </select>
+        </div>
+
+        <!-- بيانات العميل -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:1rem;">
+          <div>
+            <label for="checkout-name" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.35rem;">الاسم الكريم *</label>
+            <input type="text" id="checkout-name" required placeholder="اكتب اسمك" style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); font-size:0.85rem; outline:none;" />
+          </div>
+          <div>
+            <label for="checkout-phone" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.35rem;">رقم الموبايل *</label>
+            <input type="tel" id="checkout-phone" required placeholder="01xxxxxxxxx" style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); font-size:0.85rem; outline:none; direction:ltr; text-align:right;" />
+          </div>
+        </div>
+
+        <!-- عنوان التوصيل -->
+        <div id="checkout-address-group" style="margin-bottom:1rem; background:var(--primary-light); padding:0.85rem; border-radius:var(--radius-md); border:1px solid #F5C6CB;">
+          <div style="margin-bottom:0.5rem;">
+            <label for="checkout-address" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.25rem;">عنوان التوصيل بالتفصيل *</label>
+            <input type="text" id="checkout-address" placeholder="اسم الشارع، رقم العمارة، الشقة، الدور..." style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); font-size:0.85rem; outline:none; background:#fff;" />
+          </div>
+          <div>
+            <label for="checkout-landmark" style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:0.25rem;">علامة مميزة (اختياري):</label>
+            <input type="text" id="checkout-landmark" placeholder="بجوار مسجد، مدرسة، صيدلية..." style="width:100%; padding:0.5rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); font-size:0.8rem; outline:none; background:#fff;" />
+          </div>
+        </div>
+
+        <!-- ملاحظات -->
+        <div style="margin-bottom:1.25rem;">
+          <label for="checkout-notes" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:0.35rem;">ملاحظات إضافية على الطلب:</label>
+          <input type="text" id="checkout-notes" placeholder="ميعاد التوصيل، عيش زيادة..." style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius:var(--radius-md); font-size:0.85rem; outline:none;" />
+        </div>
+
+        <div style="font-size:0.75rem; color:#71717A; line-height:1.5; margin-bottom:1rem; background:#F4F4F6; padding:0.65rem; border-radius:var(--radius-sm);">
+          ℹ️ سيتم فتح تطبيق واتساب وإرسال الرسالة منسقة بالكامل للمطعم، ويعتبر الطلب مؤكداً فور رد وتأكيد خدمة العملاء.
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.5rem;">
+          <button type="submit" class="btn btn-primary" style="background:#10B981; padding:0.85rem; font-size:0.95rem;">
+            💬 إرسال الطلب عبر واتساب
+          </button>
+          <button type="button" id="copy-msg-btn" class="btn btn-secondary" onclick="window.alAslyApp.copyOrderMsg()" style="font-size:0.8rem;">
+            📋 نسخ نص الطلب يدوياً
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- 14. عارض صور المنيو الورقي الأصلي (Menu Lightbox Modal) -->
+  <div id="menu-lightbox-backdrop" class="modal-backdrop" onclick="window.alAslyApp.closeLightbox()">
+    <div class="modal-window" style="max-width:850px;" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size:1.15rem; margin:0;">المنيو الورقي الرسمي المعتمد لمطعم الأصلي</h3>
+          <span style="font-size:0.75rem; color:#A1A1AA;">مصدر جميع الأسعار والأصناف المعروضة بالموقع</span>
+        </div>
+        <button class="modal-close-btn" onclick="window.alAslyApp.closeLightbox()">✕</button>
+      </div>
+
+      <div style="background:#1E1E1E; padding:0.5rem; display:flex; justify-content:center; gap:0.5rem; border-bottom:1px solid #333;">
+        <button id="lightbox-tab-1" class="btn btn-primary" onclick="window.alAslyApp.openLightbox(1)" style="font-size:0.8rem; padding:0.4rem 0.8rem;">
+          صفحة 1: المشويات والوجبات والمطبخ
+        </button>
+        <button id="lightbox-tab-2" class="btn btn-secondary" onclick="window.alAslyApp.openLightbox(2)" style="font-size:0.8rem; padding:0.4rem 0.8rem;">
+          صفحة 2: صواني الأصلي الكبرى (العزومات)
+        </button>
+      </div>
+
+      <div style="padding:1rem; background:#121212; display:flex; justify-content:center; align-items:center; overflow:auto; max-height:70vh;">
+        <img id="lightbox-menu-img" src="assets/menu-1.jpg" alt="المنيو الورقي الأصلي لمطعم الأصلي" style="max-height:65vh; object-fit:contain; border-radius:var(--radius-sm);" />
+      </div>
+
+      <div style="padding:0.75rem 1rem; background:#1E1E1E; text-align:center; font-size:0.8rem; color:#A1A1AA;">
+        جميع الأصناف والأسعار مطابقة 100% للمنيو المعتمد بدون أي تخمين أو تعديل.
+      </div>
+    </div>
+  </div>
+
+  <!-- Data & Application Logic Scripts -->
+  <script src="js/menu-data.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
